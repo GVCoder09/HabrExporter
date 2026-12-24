@@ -64,6 +64,7 @@ from .theme import ThemeMode
 from .widgets import (
     Card,
     ElidedLabel,
+    EmptyState,
     Field,
     FormatTile,
     IconLabel,
@@ -534,7 +535,9 @@ class MainWindow(QMainWindow):
         body_box = QVBoxLayout(body)
         body_box.setContentsMargins(12, 12, 12, 12)
         self.preview_stack = QStackedWidget()
-        self.preview_empty = self._build_preview_empty()
+        self.preview_empty = EmptyState(
+            "document", "preview.empty.title", "preview.empty.hint", self.t
+        )
         self.preview_stack.addWidget(self.preview_empty)
         self.preview = None
         if with_preview:
@@ -553,38 +556,6 @@ class MainWindow(QMainWindow):
         body_box.addWidget(self.preview_stack)
         card.box.addWidget(body, 1)
         return card
-
-    def _build_preview_empty(self) -> QWidget:
-        empty = QWidget()
-        box = QVBoxLayout(empty)
-        box.setSpacing(10)
-        box.addStretch(1)
-        tile = QLabel()
-        tile.setObjectName("emptyIcon")
-        tile.setFixedSize(64, 64)
-        inner = QVBoxLayout(tile)
-        inner.setContentsMargins(0, 0, 0, 0)
-        inner.addWidget(
-            IconLabel("document", "accent", 30, stroke=1.8), 0, Qt.AlignmentFlag.AlignCenter
-        )
-        box.addWidget(tile, 0, Qt.AlignmentFlag.AlignHCenter)
-        title = self.t.text(label("", "title"), "preview.empty.title")
-        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        box.addWidget(title)
-        hint = label("", "small", wrap=True)
-        hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        hint.setFixedWidth(380)
-
-        def update_hint() -> None:
-            hint.setText(tr("preview.empty.hint"))
-            hint.setMinimumHeight(
-                hint.heightForWidth(380)
-            )  # word wrap does not grow the height by itself in a centering layout
-
-        self.t.call(update_hint)
-        box.addWidget(hint, 0, Qt.AlignmentFlag.AlignHCenter)
-        box.addStretch(2)
-        return empty
 
     def _build_statusbar(self) -> QFrame:
         bar = QFrame()

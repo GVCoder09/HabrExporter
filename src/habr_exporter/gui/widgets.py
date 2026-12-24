@@ -25,7 +25,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from ..i18n import tr
+from ..i18n import Bindings, tr
 from . import theme
 
 
@@ -158,6 +158,39 @@ class IconLabel(QLabel):
         ratio = self.devicePixelRatioF() or 1.0
         self.setPixmap(theme.icon_pixmap(self._name, getattr(colors, self._tone), self._size, ratio,
                                          stroke=self._stroke, bg=bg))  # fmt: skip
+
+
+class EmptyState(QWidget):
+    """Placeholder for an empty area: an icon tile, a title and a hint, centered."""
+
+    def __init__(self, icon: str, title_key: str, hint_key: str, bindings: Bindings) -> None:
+        super().__init__()
+        box = QVBoxLayout(self)
+        box.setSpacing(10)
+        box.addStretch(1)
+        tile = QLabel()
+        tile.setObjectName("emptyIcon")
+        tile.setFixedSize(64, 64)
+        inner = QVBoxLayout(tile)
+        inner.setContentsMargins(0, 0, 0, 0)
+        inner.addWidget(IconLabel(icon, "accent", 30, stroke=1.8), 0, Qt.AlignmentFlag.AlignCenter)
+        box.addWidget(tile, 0, Qt.AlignmentFlag.AlignHCenter)
+        title = bindings.text(label("", "title"), title_key)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        box.addWidget(title)
+        hint = label("", "small", wrap=True)
+        hint.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        hint.setFixedWidth(380)
+
+        def update_hint() -> None:
+            hint.setText(tr(hint_key))
+            hint.setMinimumHeight(
+                hint.heightForWidth(380)
+            )  # word wrap does not grow the height by itself in a centering layout
+
+        bindings.call(update_hint)
+        box.addWidget(hint, 0, Qt.AlignmentFlag.AlignHCenter)
+        box.addStretch(2)
 
 
 class Card(QFrame):
