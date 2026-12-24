@@ -190,14 +190,10 @@ def _ref_from_listing(article_id: str, data: dict) -> ArticleRef:
 
 
 def _iter_user_list(
-    client: HabrClient, alias: str, *, bookmarks: bool, news: bool, progress: Progress
+    client: HabrClient, alias: str, *, bookmarks: bool, progress: Progress
 ) -> Iterator[ArticleRef]:
     """Yield the publications of one user list, page by page."""
-    label = tr(
-        "progress.list.bookmarks"
-        if bookmarks
-        else ("progress.list.news" if news else "progress.list.articles")
-    )
+    label = tr("progress.list.bookmarks" if bookmarks else "progress.list.articles")
     page, pages = 1, 1
     while page <= pages:
         try:
@@ -246,11 +242,8 @@ def iter_source(
         yield from read_links_file(source.value)
         return
     alias = normalize_alias(source.value)
-    if source.kind is SourceKind.BOOKMARKS:
-        yield from _iter_user_list(client, alias, bookmarks=True, news=False, progress=progress)
-    else:
-        yield from _iter_user_list(client, alias, bookmarks=False, news=False, progress=progress)
-        yield from _iter_user_list(client, alias, bookmarks=False, news=True, progress=progress)
+    bookmarks = source.kind is SourceKind.BOOKMARKS
+    yield from _iter_user_list(client, alias, bookmarks=bookmarks, progress=progress)
 
 
 def list_articles(
@@ -263,8 +256,8 @@ def list_articles(
 ) -> list[ArticleRef]:
     """Return the full list of source articles without duplicates, newest first.
 
-    Habr returns bookmarks in the order they were added, and an author's articles and news as two
-    separate lists, so the list is re-sorted by publication date. ``limit`` takes the first N in
+    Habr returns bookmarks in the order they were added, so the list is re-sorted by publication
+    date. ``limit`` takes the first N in
     Habr's order (the most recently added bookmarks) and only then sorts them; otherwise fetching
     ten articles would require downloading every page of the list. Links from a file keep their
     line order because their dates are unknown until the article is loaded.
