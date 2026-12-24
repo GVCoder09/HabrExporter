@@ -60,7 +60,7 @@
 
 ### Key advantages and features
 
-The program operates in two modes: single-item saving (saving an individual post) and batch saving. In the latter mode, you can save an author’s entire blog, another user’s bookmarks, or a list of links imported from a file.
+The program operates in two modes: single-item saving (saving an individual article) and batch saving. In the latter mode, you can save an author’s entire blog, another user’s bookmarks, or a list of links imported from a file.
 
 The main formats are PDF, HTML and JSON. DOCX, the EPUB and FB2 e-books, and Markdown are still in beta: their layout may differ from the site.
 
@@ -113,7 +113,7 @@ The theme (system, light or dark) and the language (Russian or English) are swit
 The **Batch** tab saves many articles to a folder at once. Sources:
 
 * **Bookmarks**: all public bookmarks of a user (`boomburum`, `@boomburum` or a profile link);
-* **Author's articles**: all of their articles and news;
+* **Author's articles**: all of their articles;
 * **Links file**: a text file with one link or article number per line (`#` starts a comment).
 
 Choose a folder, format and image mode, and press **Start**. Progress and a log of saved, skipped
@@ -156,7 +156,7 @@ habr-exporter-cli --from-file links.txt -f docx -o ./saved/
 | Option | Meaning |
 |---|---|
 | `--bookmarks USER` | all public bookmarks of a user |
-| `--author USER` | all articles and news of an author |
+| `--author USER` | all articles of an author |
 | `--from-file PATH` | links from a text file, one per line |
 | `--delay SEC` | delay between requests to Habr, `1` by default |
 | `--limit N` | save at most N latest articles |

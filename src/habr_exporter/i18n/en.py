@@ -55,7 +55,7 @@ STRINGS: dict[str, str | tuple[str, ...]] = {
     "single.save_dialog": "Save article",
     "single.loaded": "Loaded: “{title}” · {comments}, {images}",
     "card.empty.title": "No article loaded yet",
-    "card.empty.hint": "Paste a link above. Any form works: an article, a news item, an old "
+    "card.empty.hint": "Paste a link above. Any form works: an article, an old "
     "habrahabr.ru link "
     "or just the article number.",
     "card.minutes": "{n} min",
@@ -90,7 +90,7 @@ STRINGS: dict[str, str | tuple[str, ...]] = {
     "batch.source_label.author": "Author's username or profile link",
     "batch.source_label.file": "Text file with links",
     "batch.source_hint.bookmarks": "Only public bookmarks are visible.",
-    "batch.source_hint.author": "The author's articles and news.",
+    "batch.source_hint.author": "The author's articles.",
     "batch.source_hint.file": "One link or number per line; lines starting with # are skipped.",
     "batch.mismatch.not_file": "This is a link or a username, not a file. For a user's bookmarks "
     "or articles "
@@ -184,7 +184,6 @@ STRINGS: dict[str, str | tuple[str, ...]] = {
     "progress.what.author": "articles by @{alias}",
     "progress.list.bookmarks": "Bookmarks",
     "progress.list.articles": "Author's articles",
-    "progress.list.news": "Author's news",
     "progress.list.page": "{label} @{alias}: page {page} of {pages}",
     "progress.n_of": "{number} of {total}",
     "progress.status.saved": "saved",

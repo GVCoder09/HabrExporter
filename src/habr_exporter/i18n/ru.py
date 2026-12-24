@@ -62,7 +62,7 @@ STRINGS: dict[str, str | tuple[str, ...]] = {
     "single.save_dialog": "Сохранить статью",
     "single.loaded": "Загружено: «{title}» · {comments}, {images}",
     "card.empty.title": "Статья ещё не загружена",
-    "card.empty.hint": "Вставьте ссылку выше. Подойдёт ссылка в любом виде, на новость, на старый "
+    "card.empty.hint": "Вставьте ссылку выше. Подойдёт ссылка в любом виде: на статью, на старый "
     "habrahabr.ru "
     "или просто номер статьи.",
     "card.minutes": "{n} мин",
@@ -98,7 +98,7 @@ STRINGS: dict[str, str | tuple[str, ...]] = {
     "batch.source_label.author": "Логин или ссылка на профиль автора",
     "batch.source_label.file": "Текстовый файл со ссылками",
     "batch.source_hint.bookmarks": "Видны только публичные закладки.",
-    "batch.source_hint.author": "Статьи и новости автора.",
+    "batch.source_hint.author": "Статьи автора.",
     "batch.source_hint.file": "По одной ссылке или номеру на строку; строки с # пропускаются.",
     "batch.mismatch.not_file": "Это не файл, а ссылка или логин. Для закладок и статей "
     "пользователя выберите "
@@ -195,7 +195,6 @@ STRINGS: dict[str, str | tuple[str, ...]] = {
     "progress.what.author": "статьи @{alias}",
     "progress.list.bookmarks": "Закладки",
     "progress.list.articles": "Статьи автора",
-    "progress.list.news": "Новости автора",
     "progress.list.page": "{label} @{alias}: страница {page} из {pages}",
     "progress.n_of": "{number} из {total}",
     "progress.status.saved": "сохранено",

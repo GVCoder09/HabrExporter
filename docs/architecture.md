@@ -44,13 +44,15 @@ than parsing HTML markup, which changes regularly.
 | `GET /kek/v2/users/{alias}/card/` | author card: karma, rating, followers… |
 | `GET /kek/v2/companies/{alias}/card/` | company card: logo, rating, description, contacts |
 
-Batch mode needs a user's publication lists (verified on live habr.com in October 2026):
+Batch mode needs a user's publication lists (verified on live habr.com in December 2026):
 
 | Request | What it returns |
 |---|---|
-| `GET /kek/v2/articles/?user={alias}&user_bookmarks=true&page={N}&perPage=100` | the user's public bookmarks |
-| `GET /kek/v2/articles/?user={alias}&page={N}&perPage=100` | the author's articles (without news) |
-| `GET /kek/v2/articles/?user={alias}&news=true&page={N}&perPage=100` | the author's news |
+| `GET /kek/v2/articles/?queryType=bookmarks&user={alias}&user_bookmarks=true&page={N}&perPage=100` | the user's public bookmarks |
+| `GET /kek/v2/articles/?queryType=users&user={alias}&page={N}&perPage=100` | the author's articles |
+
+`queryType` is required: without it the API answers 400. Habr has merged posts and news into
+articles, so there are no separate lists for them.
 
 The response contains `pagesCount`, `publicationIds` (newest first) and `publicationRefs` (`id` ->
 short data). `perPage` is capped at 100 (422 above that). A page past the last one and an empty list
@@ -189,7 +191,7 @@ them); a missing value is `null`; empty strings stay empty.
     "url": "…",
     "title": "…",
     "lang": "ru",                                 // ru | en
-    "post_type": "article",                       // article | news | …
+    "post_type": "article",                       // article | megaproject | …
     "published": "2026-03-05T09:30:00+00:00",     // or null
     "reading_time": 7,                            // minutes or null
     "complexity": "medium",                       // low | medium | high | null
@@ -235,8 +237,8 @@ BatchSource ──► list_articles ──► [ArticleRef…] ──► run_batc
 ```
 
 * **List.** `list_articles()` collects the whole list first so progress can be "N of M". With
-  `limit`, no more pages are requested once there are enough articles. For an author, articles come
-  first, then news. Duplicates are dropped.
+  `limit`, no more pages are requested once there are enough articles. Duplicates are
+  dropped.
 * **Order.** `newest_first()` sorts the list by `timePublished`, newest first, undated at the end.
   `limit` is applied before sorting, to Habr's order, so not every page has to be downloaded. Links
   from a file keep line order.

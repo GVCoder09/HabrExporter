@@ -70,7 +70,7 @@ def build_parser() -> argparse.ArgumentParser:
     batch.add_argument(
         "--author",
         metavar="USER",
-        help="all articles and news of an author (username or profile link)",
+        help="all articles of an author (username or profile link)",
     )
     batch.add_argument(
         "--from-file", metavar="PATH", type=Path, help="links from a text file, one per line"
