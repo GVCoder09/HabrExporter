@@ -147,21 +147,23 @@ class HabrClient:
         page: int = 1,
         *,
         bookmarks: bool = False,
-        news: bool = False,
         per_page: int = 100,
     ) -> dict[str, Any]:
         """Return a page of a user's publication list.
 
         The result has ``pagesCount``, ``publicationIds`` and ``publicationRefs``.
-        ``bookmarks=True`` returns the user's public bookmarks, otherwise their own articles
-        (``news=True`` returns their news, which come as a separate list). ``per_page`` is at
-        most 100.
+        ``bookmarks=True`` returns the user's public bookmarks, otherwise their own articles.
+        ``per_page`` is at most 100.
         """
-        query: dict[str, Any] = {"user": alias, "page": page, "perPage": per_page}
+        # Without ``queryType`` the API answers 400 "Bad Request Url".
+        query: dict[str, Any] = {
+            "queryType": "bookmarks" if bookmarks else "users",
+            "user": alias,
+            "page": page,
+            "perPage": per_page,
+        }
         if bookmarks:
             query["user_bookmarks"] = "true"
-        if news:
-            query["news"] = "true"
         return self._get_json("articles", query)
 
     # --- Binary resources ---------------------------------------------------------

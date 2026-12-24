@@ -201,9 +201,7 @@ def _iter_user_list(
     page, pages = 1, 1
     while page <= pages:
         try:
-            data = client.get_user_articles(
-                alias, page, bookmarks=bookmarks, news=news, per_page=PER_PAGE
-            )
+            data = client.get_user_articles(alias, page, bookmarks=bookmarks, per_page=PER_PAGE)
         except ArticleNotFoundError as exc:
             # The API returns an empty list as 404 "Page is out of range" and an unknown login as
             # 404 "not found".
