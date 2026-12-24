@@ -183,8 +183,6 @@ def render_header(article: Article, image_src: ImageSrc, tz: tzinfo | None) -> s
         parts.append(f'<div class="hubs">{hubs}</div>')
 
     labels = []
-    if article.post_type == "news":
-        labels.append("Новость")
     if article.is_translation:
         labels.append("Перевод")
     if labels:

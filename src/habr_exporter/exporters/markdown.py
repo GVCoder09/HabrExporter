@@ -446,8 +446,6 @@ def _header(article: Article, tz: tzinfo | None) -> list[str]:
     parts.append(" · ".join(byline))
 
     meta = []
-    if article.post_type == "news":
-        meta.append("Новость")
     if article.is_translation:
         meta.append("Перевод")
     if article.complexity:

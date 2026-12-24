@@ -771,15 +771,8 @@ class DocxBuilder:
                     hubs, hub.url, hub.title + ("*" if hub.is_profiled else ""), Fmt(size=9)
                 )
 
-        labels = (["Новость"] if article.post_type == "news" else []) + (
-            ["Перевод"] if article.is_translation else []
-        )
-        if labels:
-            self._run(
-                doc.add_paragraph(),
-                "  ".join(f"[{x}]" for x in labels),
-                Fmt(color=LINK, size=9, bold=True),
-            )
+        if article.is_translation:
+            self._run(doc.add_paragraph(), "[Перевод]", Fmt(color=LINK, size=9, bold=True))
         if article.is_translation and (article.original_author or article.original_url):
             p = doc.add_paragraph()
             self._run(

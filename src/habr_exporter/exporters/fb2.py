@@ -536,16 +536,8 @@ class Fb2Builder:
             _sub(_sub(first, "p"), "emphasis", " · ".join(facts))
         if article.hubs:
             _sub(_sub(first, "p"), "emphasis", "Хабы: " + ", ".join(h.title for h in article.hubs))
-        labels = [
-            x
-            for x, on in (
-                ("Новость", article.post_type == "news"),
-                ("Перевод", article.is_translation),
-            )
-            if on
-        ]
-        if labels:
-            _sub(_sub(first, "p"), "strong", " · ".join(labels))
+        if article.is_translation:
+            _sub(_sub(first, "p"), "strong", "Перевод")
         if article.is_translation and (article.original_author or article.original_url):
             p = _sub(first, "p", f"Автор оригинала: {article.original_author or ''} ")
             if article.original_url:
