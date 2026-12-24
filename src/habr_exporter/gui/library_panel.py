@@ -390,6 +390,8 @@ class LibraryPanel(QWidget):
             self._stopped = True
             self._next = None
             self._cancel.set()
+            if self._search_timer.isActive():
+                self.apply_search()  # now: a delayed search would start reading again
 
     def shutdown(self, timeout_ms: int = 5000) -> None:
         """Stop background work when the window closes."""
@@ -499,6 +501,7 @@ class LibraryPanel(QWidget):
 
     def apply_search(self) -> None:
         """Leave only the matching articles in the tree and highlight the query in the open one."""
+        self._search_timer.stop()
         query = self.query
         self._matches = search(self._files, query, full_text=self.full_text)
         matching = {file.path for file in self._matches}

@@ -112,11 +112,12 @@ def test_stop_keeps_title_results(qtbot, panel, monkeypatch):
     panel.scope_control.set_value("all")
     qtbot.waitUntil(lambda: panel.status_label.text() == "Чтение", timeout=5000)
     assert panel.stop_button.isVisibleTo(panel)
+    panel.search_edit.setText("вторая")  # the delayed search is still pending when stopping
     panel.stop_button.click()
     qtbot.waitUntil(lambda: not panel.running, timeout=5000)
-    qtbot.wait(50)
+    qtbot.wait(2 * library_panel._SEARCH_DELAY_MS)
     assert not panel.running  # does not start again by itself
-    assert visible(panel) == {"one"}
+    assert visible(panel) == {"two"}
     assert panel.status_label.text().endswith("чтение остановлено")
 
 
