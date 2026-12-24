@@ -209,13 +209,16 @@ def utc():
 BATCH_IDS = ("1000001", "1000002", "1000003")
 
 
-def listing_url(user: str, page: int, *, bookmarks: bool = False, news: bool = False) -> str:
+def listing_url(user: str, page: int, *, bookmarks: bool = False) -> str:
     """Return a publication list page URL as :class:`FakeSession` records it."""
-    query: dict[str, Any] = {"user": user, "page": page, "perPage": 100}
+    query: dict[str, Any] = {
+        "queryType": "bookmarks" if bookmarks else "users",
+        "user": user,
+        "page": page,
+        "perPage": 100,
+    }
     if bookmarks:
         query["user_bookmarks"] = "true"
-    if news:
-        query["news"] = "true"
     return f"{API}/articles/?" + urlencode(sorted(query.items()))
 
 

@@ -6,6 +6,9 @@ and versions use the `MAJOR.MINOR` format (for example `1.2`): the major number 
 
 ## [Unreleased]
 
+* Fixed batch export of bookmarks and author's articles, which failed with HTTP 400 after a change in the Habr API.
+* Habr merged posts and news into articles: an author's articles are now loaded as a single list, and the "Новость" label is gone from exported files. Old links to posts and news still work.
+
 ## [1.0] - 2026-10-18
 
 First public release.

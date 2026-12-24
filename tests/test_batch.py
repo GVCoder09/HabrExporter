@@ -82,11 +82,12 @@ def test_cancel_stops_listing(client, batch_session):
     assert list_articles(BOOKMARKS, client, cancelled=lambda: True) == []
 
 
-def test_author_articles_include_news_without_duplicates(client, fake_session):
-    fake_session.routes[listing_url("bob", 1)] = listing_page(["1", "2"], 1)
-    fake_session.routes[listing_url("bob", 1, news=True)] = listing_page(["2", "3"], 1)
+def test_author_articles_are_requested_once_without_duplicates(client, fake_session):
+    fake_session.routes[listing_url("bob", 1)] = listing_page(["1", "2"], 2)
+    fake_session.routes[listing_url("bob", 2)] = listing_page(["2", "3"], 2)
     refs = list_articles(BatchSource(SourceKind.AUTHOR, "@bob"), client)
     assert [r.id for r in refs] == ["1", "2", "3"]
+    assert fake_session.requests == [listing_url("bob", 1), listing_url("bob", 2)]
 
 
 def test_empty_list_and_unknown_user(client, fake_session):
@@ -462,12 +463,15 @@ def test_bookmarks_are_sorted_newest_first(client, fake_session):
     assert [r.id for r in limited] == ["1", "2"]
 
 
-def test_author_articles_and_news_are_merged_by_date(client, fake_session):
+def test_author_articles_are_sorted_by_date(client, fake_session):
     fake_session.routes[listing_url("dave", 1)] = listing_page(
-        ["10", "11"], 1, {"10": "2026-02-01T00:00:00Z", "11": "2025-02-01T00:00:00Z"}
-    )
-    fake_session.routes[listing_url("dave", 1, news=True)] = listing_page(
-        ["12"], 1, {"12": "2025-06-01T00:00:00Z"}
+        ["10", "11", "12"],
+        1,
+        {
+            "10": "2026-02-01T00:00:00Z",
+            "11": "2025-02-01T00:00:00Z",
+            "12": "2025-06-01T00:00:00Z",
+        },
     )
     refs = list_articles(BatchSource(SourceKind.AUTHOR, "dave"), client)
     assert [r.id for r in refs] == ["10", "12", "11"]

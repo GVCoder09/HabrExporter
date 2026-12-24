@@ -35,7 +35,7 @@ def test_live_export(tmp_path, live_article, fmt, qapp):
     assert path.stat().st_size > 10_000
 
 
-#: A user with many public bookmarks and their own articles and news.
+#: A user with many public bookmarks and their own articles.
 LIVE_USER = "boomburum"
 
 
