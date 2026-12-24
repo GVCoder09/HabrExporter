@@ -28,6 +28,8 @@ jobs:
   checks:
     name: Checks
     uses: ./.github/workflows/ci.yml
+    with:
+      skip_macos: true  # there is no macOS build, and its runners are often unavailable
 
   dist:
     name: Build wheel and sdist
