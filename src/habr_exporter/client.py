@@ -23,7 +23,7 @@ from .i18n import tr
 API_ROOT = "https://habr.com/kek/v2"
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/130.0 Safari/537.36 HabrExporter/1.0"
+    "(KHTML, like Gecko) Chrome/130.0 Safari/537.36 HabrExporter/1.1"
 )
 
 
