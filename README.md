@@ -60,7 +60,7 @@
 
 ### Key advantages and features
 
-The program operates in two modes: single-item saving (saving an individual article) and batch saving. In the latter mode, you can save an author’s entire blog, another user’s bookmarks, or a list of links imported from a file.
+The program operates in two modes: single-item saving (saving an individual article) and batch saving; saved HTML articles can be read and searched in the built-in library. In batch mode, you can save an author’s entire blog, another user’s bookmarks, or a list of links imported from a file.
 
 The main formats are PDF, HTML and JSON. DOCX, the EPUB and FB2 e-books, and Markdown are still in beta: their layout may differ from the site.
 
@@ -126,6 +126,16 @@ export after the current article.
 * A failed article (deleted, hidden, network error) does not stop the export.
 * At the end `index.html` appears in the folder, listing all articles sorted by date, newest first.
 * **How many articles** limits the export to the latest N; **Delay between requests** (1 second by default, 0 for none) avoids overloading Habr.
+
+### Library
+
+The **Library** tab opens articles saved as HTML. Choose a folder: its subfolders and articles appear
+on the left, the selected article on the right.
+
+* **Titles** searches article titles and file names; **Everywhere** also searches text, tags and
+  comments. The first full-text search after a start reads all files, so it takes a while on a large archive.
+* Matches are highlighted in the open article; Enter in the search field goes to the next one.
+* Other formats are not shown. Scripts in the opened pages do not run, links open in the browser.
 
 ### Command-line mode
 

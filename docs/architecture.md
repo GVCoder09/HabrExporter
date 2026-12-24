@@ -29,7 +29,8 @@ dataclasses that depend on neither the network nor Qt, so the renderers are test
 | `exporters/` | One module per format plus `base.py` (`ExportFormat`, `ExportOptions`, `Exporter` protocol, `collect_image_urls()`, `section_headings()`) |
 | `service.py` | Top-level scenarios: `load_article()`, `download_images()`, `export_article()`, `suggest_filename()` |
 | `batch.py` | Batch export: `list_articles()`, `run_batch()`, `index.html` |
-| `gui/` | `MainWindow` ("Single article" tab), `BatchPanel` ("Batch" tab), `TaskThread` for background work, theme and widgets |
+| `library.py` | Library of saved HTML articles: `scan_library()`, `load_texts()`, `search()` |
+| `gui/` | `MainWindow` ("Single article" tab), `BatchPanel` ("Batch" tab), `LibraryPanel` ("Library" tab), `TaskThread` for background work, theme and widgets |
 | `app.py`, `cli.py` | Entry points: GUI and command line |
 
 ## Where the data comes from
@@ -323,3 +324,19 @@ BatchSource ──► list_articles ──► [ArticleRef…] ──► run_batc
 * While an export is running, the "Single article" tab is locked, and vice versa (`MainWindow.busy`).
   On close, `BatchPanel.shutdown()` cancels the export and releases the thread waiting for PDF
   printing.
+
+### "Library"
+
+* `library.py` knows nothing about Qt. `scan_library()` reads only the head of each file for its
+  `<title>`; a rescan (on every visit to the tab, F5) reuses files with the same size and
+  modification time. The `index.html` of batch export and unfinished `~` files are skipped.
+* Full texts are read on the first "Everywhere" search and kept in memory only: `sqlite3` is excluded
+  from the packaged build. `extract_text()` removes `data:` images before parsing and the captions
+  present on every page ("Рейтинг", "Комментарии"…), otherwise such words would match every article.
+* `LibraryPanel` runs one `TaskThread` at a time; a new request cancels the current one and starts
+  after it. "Stop" keeps what has been read.
+* The folder may hold pages from anywhere: JavaScript is off, the view loads only the chosen file,
+  and only `http(s)` and `mailto` links are passed to the system.
+* `findText()` highlights one string and continues from the previous match when repeated, so it runs
+  once per page and query, after the page has loaded. If there is no exact phrase, words are tried
+  one by one.
