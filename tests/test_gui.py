@@ -205,7 +205,7 @@ def _setup_batch(window, folder, fmt=ExportFormat.HTML, mode=ImageMode.LINK, sou
 
 
 def test_batch_tab_initial_state(window):
-    assert window.tabs.count() == 2
+    assert window.tabs.count() == 3
     assert window.tabs.tabText(1) == "Несколько"
     window.nav.set_value("batch")
     assert window.tabs.currentIndex() == 1

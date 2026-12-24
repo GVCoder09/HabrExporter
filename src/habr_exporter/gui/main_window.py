@@ -1,6 +1,6 @@
 """Main window.
 
-A header with modes, language and theme, and the "Single article" and "Batch" tabs.
+A header with modes, language and theme, and the "Single article", "Batch" and "Library" tabs.
 """
 
 from __future__ import annotations
@@ -59,6 +59,7 @@ from ..service import download_images, load_article, suggest_filename
 from ..url import InvalidArticleUrlError, parse_article_id
 from . import theme
 from .batch_panel import BatchPanel
+from .library_panel import LibraryPanel
 from .system import article_url_from_clipboard, open_path, reveal_path, short_url
 from .theme import ThemeMode
 from .widgets import (
@@ -222,7 +223,7 @@ class ArticleCard(Card):
 
 
 class MainWindow(QMainWindow):
-    """Window with two modes: a single article (link -> load -> save) and batch export."""
+    """Window with three modes: a single article (link -> load -> save), batch export, library."""
 
     #: The article was loaded and parsed.
     loaded = pyqtSignal(object)
@@ -296,8 +297,11 @@ class MainWindow(QMainWindow):
         self.batch_panel.running_changed.connect(self._update_state)
         self.batch_panel.progress_changed.connect(self._on_batch_progress)
         self.tabs.addTab(self.batch_panel, "batch")
+        self.library_panel = LibraryPanel(self.settings, with_reader=with_preview)
+        self.tabs.addTab(self.library_panel, "library")
         self.t.call(lambda: self.tabs.setTabText(0, tr("nav.single")))
         self.t.call(lambda: self.tabs.setTabText(1, tr("nav.batch")))
+        self.t.call(lambda: self.tabs.setTabText(2, tr("nav.library")))
         outer.addWidget(self.tabs, 1)
         self.setCentralWidget(central)
 
@@ -336,16 +340,23 @@ class MainWindow(QMainWindow):
         self.nav_badge.setFixedHeight(18)
         self.nav_badge.hide()
         batch.box.addWidget(self.nav_badge)
+        library = RichButton("segment", margins=(16, 0, 16, 0))
+        self.nav_library_label = self.t.text(library.adopt(label("")), "nav.library")
+        library.box.addWidget(self.nav_library_label)
         for key, button, text in (
             ("single", single, self.nav_single_label),
             ("batch", batch, self.nav_batch_label),
+            ("library", library, self.nav_library_label),
         ):
             button.setFixedHeight(32)
+            text.setProperty("role", "muted")
             button.toggled.connect(
                 lambda on, text=text: set_prop(text, "role", "strong" if on else "muted")
             )
             self.nav.add(key, "", button=button)
-        self.nav.changed.connect(lambda key: self.tabs.setCurrentIndex(0 if key == "single" else 1))
+        self.nav.changed.connect(
+            lambda key: self.tabs.setCurrentIndex(list(self.nav.buttons).index(key))
+        )
         self.nav.set_value("single")
         self.nav.setFixedHeight(40)
         row.addWidget(self.nav, 0, Qt.AlignmentFlag.AlignVCenter)
@@ -641,6 +652,7 @@ class MainWindow(QMainWindow):
         self.t.refresh()
         self.article_card.retranslate()
         self.batch_panel.retranslate()
+        self.library_panel.retranslate()
         self._update_theme_button()
         self._update_language_button()
         self._on_options_changed()
@@ -976,6 +988,7 @@ class MainWindow(QMainWindow):
         if self._task is not None:
             self._task.wait(3000)
         self.batch_panel.shutdown()
+        self.library_panel.shutdown()
         self._preview_dir.cleanup()
         super().closeEvent(event)
 

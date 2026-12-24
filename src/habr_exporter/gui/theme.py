@@ -289,6 +289,10 @@ QProgressBar::chunk { background: $accent; border-radius: 4px; }
 QListWidget#log { background: transparent; border: none; outline: 0; }
 QListWidget#log::item { border: none; padding: 0; }
 QListWidget#log::item:selected, QListWidget#log::item:hover { background: transparent; }
+QTreeWidget#library { background: transparent; border: none; outline: 0; show-decoration-selected: 0; }
+QTreeWidget#library::item { padding: 5px 4px; border: none; border-radius: 6px; }
+QTreeWidget#library::item:hover { background: $surface2; }
+QTreeWidget#library::item:selected { background: $accent_soft; color: $accent_ink; }
 QScrollBar:vertical { background: transparent; width: 10px; margin: 2px; }
 QScrollBar::handle:vertical { background: $border; border-radius: 3px; min-height: 30px; }
 QScrollBar::add-line, QScrollBar::sub-line { height: 0; width: 0; }
@@ -340,8 +344,10 @@ ICONS = {
     "eye": '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     "comment": '<path d="M4 5h16v11H9l-5 4z"/>',
     "skip": '<path d="M4 17a8 8 0 0 1 14-6"/><path d="M19 5v6h-6"/>',
+    "refresh": '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L20 9"/><path d="M20 4v5h-5"/>',
     "cross": '<path d="M6 6l12 12M18 6L6 18"/>',
     "spinner": '<path d="M12 3a9 9 0 1 1-9 9"/>',
+    "search": '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
     "document": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
     "bookmark": '<path d="M6 3h12v18l-6-4-6 4z"/>',
     "play": '<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/>',
