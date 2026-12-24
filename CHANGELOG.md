@@ -6,6 +6,8 @@ and versions use the `MAJOR.MINOR` format (for example `1.2`): the major number 
 
 ## [Unreleased]
 
+## [1.2] - 2026-12-24
+
 * Added the "Library" tab: choose a folder with saved HTML articles to see its subfolders and articles, search them by title or full text, and read them in the app ([#5](https://github.com/GVCoder09/HabrExporter/issues/5)).
 
 ## [1.1] - 2026-12-24
